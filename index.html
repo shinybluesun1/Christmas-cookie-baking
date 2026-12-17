@@ -184,16 +184,16 @@ const STAGES=[
  {id:"finish",name:"Finish",hint:"Ice, cool and pack."}
 ];
 const STEPS=[
- ["s1","prep",["All"],"Set out 11¾ sticks of butter to soften","Everything except the Andes butter (1½ sticks), which is melted on the stove. Give it about an hour."],
- ["s2","prep",["All"],"Set out 8 eggs to come to room temperature",""],
+ ["s1","prep",["All"],"Set out 13¾ sticks of butter to soften","Everything except the Andes butter (1½ sticks), which is melted on the stove. Give it about an hour."],
+ ["s2","prep",["All"],"Set out 10 eggs to come to room temperature",""],
  ["s3","prep",["All"],"Measure each recipe's dry ingredients into its own labeled bag","Flour, leavening, salt, spices and cocoa together. The dry-mix helper walks you through it one ingredient at a time."],
- ["s4","prep",["Pecan snowballs","Thumbprint"],"Chop 2 cups pecans; grind 2 cups nuts finely","Keep them separate."],
+ ["s4","prep",["Pecan snowballs","Thumbprint"],"Chop 2 cups pecans for the snowballs; grind 4 cups nuts finely for the thumbprints","Keep them separate."],
  ["s34","prep",["Linzer"],"In the food processor, pulse ⅔ cup almonds or pistachios with ⅓ cup brown sugar into a very fine crumb","Do it right after the thumbprint nuts so you only wash the processor once. Keep this crumb out of the dry bag."],
  ["s6","prep",["Andes"],"In a large heavy saucepan over low heat, cook 1½ sticks butter, 1½ cups packed dark brown sugar and 2 Tbsp water until the butter melts. Add 2 cups (12 oz) chocolate chips and stir until partly melted; off the heat, stir until smooth","Pour it into a large heatproof bowl, not the mixer bowl, and let it cool while you mix the other doughs. It should be lukewarm when it goes in the mixer."],
  ["s20","prep",["Peanut butter blossoms","Andes"],"Unwrap 36 Hershey's Kisses and the Andes mints","Each Andes cookie gets about half a mint. Your recipe note says you prefer Ghirardelli thumbprint chocolates over Kisses."],
  ["s7","mix",["Pecan snowballs"],"Cream 2 sticks butter, 4 rounded Tbsp powdered sugar and ½ tsp vanilla; mix in the snowball bag, then 2 cups chopped pecans. Wrap and refrigerate","At least 1 hour."],
  ["s8","mix",["Cardamom shortbread"],"Cream 2 sticks butter and ½ cup packed dark brown sugar about 1 minute; slowly add the shortbread bag. Cover and refrigerate","About 1 hour. In a small bowl, stir ¼ cup sugar and ½ tsp cardamom together for rolling."],
- ["s9","mix",["Thumbprint"],"Separate 2 eggs. Beat 2 sticks butter and ½ cup brown sugar until light and fluffy; mix in the 2 yolks, then the thumbprint bag. Wrap and refrigerate","At least 1 hour. Cover the whites and refrigerate them for dipping on baking day."],
+ ["s9","mix",["Thumbprint"],"Separate 4 eggs. Beat 4 sticks butter and 1 cup brown sugar until light and fluffy; mix in the 4 yolks, then the thumbprint bag. Wrap and refrigerate","Doubled batch. At least 1 hour. Cover the whites and refrigerate them for dipping on baking day."],
  ["s35","mix",["Linzer"],"Cream 2 sticks butter and ⅓ cup granulated sugar on medium-high about 3 minutes; beat in 1 egg and 1½ tsp vanilla; on low, mix in the Linzer bag and the nut crumb. Shape into 2 discs, wrap and refrigerate","At least 3 hours, up to 4 days. It looks crumbly at first, then comes together."],
  ["s10","mix",["Speculoos"],"Beat 10 Tbsp (1¼ sticks) butter and 1 cup packed dark brown sugar on medium-high about 3 minutes; add 1 egg yolk and 1 tsp vanilla and beat 1 minute on high; on low, add the speculoos bag. Wrap and refrigerate","Long chill: several hours or overnight. If the dough won't hold together when pressed, add 1 tsp water. Add the leftover white to the thumbprint whites."],
  ["s11","mix",["Andes"],"Pour in the cooled chocolate mixture; on high, beat in 2 eggs one at a time; on low, add the Andes bag until just blended. Cover and refrigerate","About 1 hour. This dough is soft until chilled."],
@@ -215,16 +215,16 @@ const STEPS=[
  ["s30","bake",["Peanut butter blossoms"],"Roll Tbsp-size balls in granulated sugar, 2 inches apart; bake 8–9 minutes until puffed. Press a Kiss into each and bake about 2 minutes more","Cool a few minutes on the sheet, then on a rack. Keep the dough in the fridge between batches."],
  ["s41","bake",["All"],"Turn the oven up to 375°F","For the thumbprints."],
  ["s28","bake",["Thumbprint"],"Roll balls, dip in the egg whites, lift out with a fork and roll in the ground nuts. Set 1 inch apart on a greased sheet and press a thumbprint; bake 5 minutes","Don't beat the whites."],
- ["s42","bake",["Thumbprint"],"Press the thumbprints again and bake 10 minutes more; let cool","Jam goes in once they're cool."],
- ["s43","finish",["Thumbprint"],"Fill the cooled thumbprints with your summer jam","About 1 cup for 36 cookies."],
+ ["s42","bake",["Thumbprint"],"Press the thumbprints again and bake 10 minutes more; let cool","Jam goes in once they're cool. A double batch is about 72 cookies, so plan on extra oven loads."],
+ ["s43","finish",["Thumbprint"],"Fill the cooled thumbprints with your summer jam","About 2 cups for 72 cookies."],
  ["s38","finish",["Linzer"],"Spread ½ tsp jam on each whole round and top with a sugared ring","½ cup jam covers all 32."],
  ["s31","finish",["Espresso"],"Dissolve 1 tsp espresso powder in 2 Tbsp warm water; whisk in 1½ cups (180 g) sifted powdered sugar and 2 Tbsp milk. Brush on or dip the tops of the cooled cookies","More milk thins it; more sugar thickens it. It sets in about an hour."],
  ["s33","finish",["All"],"Cool everything completely, then store in tins with parchment between layers","Keep the iced and sugar-coated cookies in their own tins."]
 ].map(([id,stage,cookies,task,note])=>({id,stage,cookies,task,note}));
 
 const DRY=[
- {name:"Flour",total:"1,981 g all-purpose in all",tip:"Weighed at 120 g per cup (King Arthur), except the speculoos, espresso and Linzer, which use Sally's own gram weights. Set the bag on the scale and zero it before each pour. Keep a little extra out for rolling the Linzers.",rows:[["Pecan snowballs","240 g"],["Thumbprint","240 g"],["Andes","300 g"],["Peanut butter blossoms","180 g"],["Speculoos","250 g"],["Espresso","188 g"],["Cardamom shortbread","270 g"],["Linzer","313 g"]]},
- {name:"Salt",total:"2⅜ tsp table salt in all",tip:"The snowballs and shortbread get none.",rows:[["Thumbprint","¼ tsp"],["Andes","½ tsp"],["Peanut butter blossoms","½ tsp"],["Speculoos","½ tsp"],["Espresso","⅛ tsp"],["Linzer","½ tsp"]]},
+ {name:"Flour",total:"2,221 g all-purpose in all",tip:"Weighed at 120 g per cup (King Arthur), except the speculoos, espresso and Linzer, which use Sally's own gram weights. Set the bag on the scale and zero it before each pour. Keep a little extra out for rolling the Linzers.",rows:[["Pecan snowballs","240 g"],["Thumbprint","480 g"],["Andes","300 g"],["Peanut butter blossoms","180 g"],["Speculoos","250 g"],["Espresso","188 g"],["Cardamom shortbread","270 g"],["Linzer","313 g"]]},
+ {name:"Salt",total:"2⅝ tsp table salt in all",tip:"The snowballs and shortbread get none.",rows:[["Thumbprint","½ tsp"],["Andes","½ tsp"],["Peanut butter blossoms","½ tsp"],["Speculoos","½ tsp"],["Espresso","⅛ tsp"],["Linzer","½ tsp"]]},
  {name:"Baking soda",total:"2¼ tsp in all",tip:"",rows:[["Andes","1¼ tsp"],["Peanut butter blossoms","½ tsp"],["Speculoos","½ tsp"]]},
  {name:"Baking powder",total:"2 tsp in all",tip:"Check the can: easy to mix up with the baking soda.",rows:[["Peanut butter blossoms","½ tsp"],["Espresso","1 tsp"],["Linzer","½ tsp"]]},
  {name:"Ground cinnamon",total:"3 tsp in all",tip:"",rows:[["Speculoos","2 tsp"],["Linzer","1 tsp"]]},
