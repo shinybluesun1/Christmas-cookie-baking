@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas cookie baking plan</title>
+<meta name="claude:search" content="A checklist app for a holiday cookie baking day, with a step-by-step dry-ingredient helper that shows how much of each ingredient goes into each recipe's bag, with steps grouped into prep, mixing in one mixer bowl, baking and finishing. Tick off each step, filter by stage or cookie, hide finished steps and see what is up next. Festive red and pine-green design with drawn cookies, like a printed recipe card turned into a to-do list.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#a81e2a">
+<meta name="apple-mobile-web-app-title" content="Cookie plan">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf9,#14100f);--ink:light-dark(#2a1a17,#f6ece8);--soft:light-dark(#6d5a55,#c2b1ab);--red:light-dark(#a81e2a,#7d1620);--pine:light-dark(#1f5c3a,#5fbf86);--card:light-dark(#ffffff,#211a19);--line:light-dark(#eadfd9,#3a2e2c);--gold:#f2c14e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0}
+button,select{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff;padding-block:28px 24px;position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+header h1{font-size:clamp(32px,6vw,48px)}
+header p{margin:8px 0 0;color:#fde7e7}
+.tray{width:clamp(130px,26vw,220px);height:auto}
+.prog{margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar{flex:1 1 200px;height:14px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .3s}
+.count{font-weight:700;font-size:18px;white-space:nowrap}
+@media(max-width:520px){header .wrap{grid-template-columns:1fr}.tray{display:none}}
+</style>
+<header>
+ <div class="wrap">
+  <div>
+   <h1>Christmas cookie baking plan</h1>
+   <p>Eight cookies, one mixer bowl.</p>
+   <div class="prog"><div class="bar"><i id="barFill"></i></div><span class="count" id="count"></span></div>
+  </div>
+  <svg class="tray" viewBox="0 0 220 150" aria-hidden="true">
+   <rect x="6" y="20" width="208" height="122" rx="12" fill="#7a141c"/>
+   <rect x="14" y="26" width="192" height="108" rx="8" fill="#c9c3bd"/>
+   <rect x="14" y="26" width="192" height="14" fill="#e3ded8"/>
+   <ellipse cx="58" cy="62" rx="26" ry="5" fill="#9c958f"/>
+   <circle cx="58" cy="52" r="20" fill="#fbf7f2"/><circle cx="52" cy="46" r="7" fill="#fff"/>
+   <ellipse cx="160" cy="62" rx="26" ry="5" fill="#9c958f"/>
+   <circle cx="160" cy="50" r="22" fill="#d9a066"/><circle cx="160" cy="50" r="17" fill="none" stroke="#b47d45" stroke-width="2" stroke-dasharray="4 4"/><path d="M152 50 q8 -10 16 0 q-8 10 -16 0" fill="none" stroke="#b47d45" stroke-width="2"/>
+   <ellipse cx="62" cy="116" rx="26" ry="5" fill="#9c958f"/>
+   <circle cx="62" cy="104" r="21" fill="#c8894a"/><path d="M52 104 q10 -26 20 0 z" fill="#3b2318"/><path d="M58 92 l4 -6 l4 6" fill="#3b2318"/>
+   <ellipse cx="160" cy="116" rx="26" ry="5" fill="#9c958f"/>
+   <circle cx="160" cy="104" r="21" fill="#e2b77c"/><circle cx="160" cy="104" r="21" fill="none" stroke="#a5703a" stroke-width="3" stroke-dasharray="2 5"/><circle cx="160" cy="104" r="8" fill="#b3122a"/><circle cx="157" cy="101" r="2.5" fill="#e45a6c"/>
+   <ellipse cx="110" cy="92" rx="18" ry="4" fill="#9c958f"/>
+   <circle cx="110" cy="82" r="16" fill="#3b2318"/><rect x="102" y="76" width="16" height="10" rx="1" fill="#3e9a6a" transform="rotate(-12 110 81)"/>
+  </svg>
+ </div>
+</header>
+
+<style>
+.next{background:var(--pine);color:#fff}
+.next .wrap{padding-block:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.next b{font-family:Fredoka,sans-serif;font-weight:500;font-size:14px;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.next span{flex:1 1 260px;font-weight:600;font-size:17px}
+.next button{background:#fff;color:var(--pine);border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:700;cursor:pointer}
+:root:not([data-theme=light]) .next{color-scheme:dark}
+</style>
+<section class="next" id="nextBand" aria-live="polite">
+ <div class="wrap"><b>Up next</b><span id="nextText"></span><button id="nextDone" type="button">Mark done</button></div>
+</section>
+
+<style>
+.tools{padding-block:18px 6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:700}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{min-height:44px;font-size:16px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+label.tog{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}
+label.tog input{width:20px;height:20px;accent-color:var(--red)}
+</style>
+<div class="wrap tools" id="tools">
+ <div class="chips" id="chips"></div>
+ <select id="cookie" aria-label="Show steps for"></select>
+ <label class="tog"><input type="checkbox" id="hideDone"> Hide done</label>
+ <a class="go" href="#dry-mix">Dry-mix helper</a>
+</div>
+
+<style>
+a.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+#dry{padding-block:18px 48px}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.back{color:var(--ink);font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px}
+.dot{min-height:40px;padding:0 12px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.dot[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot.ok{border-color:var(--pine);color:var(--pine)}
+.dot.ok[aria-current=true]{background:var(--pine);color:#fff}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px)}
+.card h2{font-size:clamp(32px,6vw,44px)}
+.total{font-size:18px;font-weight:700;color:var(--pine);margin-top:8px}
+.tip{color:var(--soft);margin:6px 0 0}
+.rows{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.rows li{border-radius:12px}
+.rows label{grid-template-columns:32px minmax(0,1fr) auto;align-items:center}
+.rows .who{font-weight:700;display:flex;align-items:center;gap:8px}
+.rows .who i{width:12px;height:12px;border-radius:50%;flex:none}
+.rows .amt{font-family:Fredoka,sans-serif;font-weight:600;font-size:24px;white-space:nowrap;text-align:right}
+.rows .sub{grid-column:2/-1;color:var(--soft);font-size:15px}
+.grp{font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;margin:20px 0 0;display:flex;align-items:center;gap:8px}
+.grp i{width:14px;height:14px;border-radius:50%}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.nav button{min-height:52px;padding:0 20px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:17px;cursor:pointer}
+.nav .fwd{background:var(--pine);border-color:var(--pine);color:#fff;margin-left:auto}
+.bags{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin-top:18px}
+.bag{border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.bag h3{font-size:19px;display:flex;align-items:center;gap:8px}
+.bag h3 i{width:12px;height:12px;border-radius:50%}
+.bag ul{margin:8px 0 0;padding-left:20px}
+</style>
+<section class="wrap" id="dry" hidden>
+ <div class="dtop"><a class="back" href="#">← Back to the plan</a><span id="dryCount" class="tip"></span></div>
+ <div class="dots" id="dots"></div>
+ <div class="card" id="dcard"></div>
+</section>
+
+<style>
+main{padding-bottom:40px}
+.stage{margin-top:22px}
+.stage h2{font-size:26px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.stage h2 small{font:600 15px Nunito,sans-serif;color:var(--soft)}
+.stage .hint{color:var(--soft);margin:4px 0 10px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{background:var(--card);border:2px solid var(--line);border-radius:14px}
+li label{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:14px 16px;cursor:pointer}
+li input{width:26px;height:26px;margin:2px 0 0;accent-color:var(--pine);cursor:pointer}
+li .t{font-weight:700;font-size:17px}
+li .n{color:var(--soft);margin-top:4px}
+li .c{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--soft);flex-wrap:wrap}
+li .tag{display:flex;gap:4px 14px;margin-bottom:4px}
+li .c i{width:10px;height:10px;border-radius:50%;display:inline-block}
+li.done{opacity:.55}
+li.done .t{text-decoration:line-through}
+li.now{border-color:var(--pine)}
+.empty{color:var(--soft);padding:20px 0}
+.foot{border-top:2px solid var(--line);margin-top:30px;padding-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--soft)}
+.foot button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.foot .warn{background:var(--red);color:#fff;border-color:var(--red)}
+</style>
+<main class="wrap">
+ <div id="list"></div>
+ <div class="foot">
+  <span id="resetMsg">Your ticks are saved in this browser.</span>
+  <button id="reset" type="button">Uncheck everything</button>
+  <button id="resetYes" type="button" class="warn" hidden>Yes, uncheck all</button>
+  <button id="resetNo" type="button" hidden>Keep them</button>
+ </div>
+</main>
+
+<script>
+{
+const COOKIES={
+ "All":"#8a7a75",
+ "Pecan snowballs":"#c9bfb3",
+ "Cardamom shortbread":"#d9a066",
+ "Thumbprint":"#b3122a",
+ "Speculoos":"#a5703a",
+ "Andes":"#3e9a6a",
+ "Espresso":"#3b2318",
+ "Peanut butter blossoms":"#c8894a",
+ "Linzer":"#d64a7a"
+};
+const STAGES=[
+ {id:"prep",name:"Prep",hint:"Get everything ready so each dough is quick."},
+ {id:"mix",name:"Mix",hint:"One bowl, cleanest dough to messiest. Scrape between, wash once at the end."},
+ {id:"bake",name:"Bake",hint:"Lowest temperature first: 300°F, then 350°F, then 375°F. The stamped cookies freeze while the snowballs bake."},
+ {id:"finish",name:"Finish",hint:"Ice, cool and pack."}
+];
+const STEPS=[
+ ["s1","prep",["All"],"Set out 11¾ sticks of butter to soften","Everything except the Andes butter (1½ sticks), which is melted on the stove. Give it about an hour."],
+ ["s2","prep",["All"],"Set out 8 eggs to come to room temperature",""],
+ ["s3","prep",["All"],"Measure each recipe's dry ingredients into its own labeled bag","Flour, leavening, salt, spices and cocoa together. The dry-mix helper walks you through it one ingredient at a time."],
+ ["s4","prep",["Pecan snowballs","Thumbprint"],"Chop 2 cups pecans; grind 2 cups nuts finely","Keep them separate."],
+ ["s34","prep",["Linzer"],"In the food processor, pulse ⅔ cup almonds or pistachios with ⅓ cup brown sugar into a very fine crumb","Do it right after the thumbprint nuts so you only wash the processor once. Keep this crumb out of the dry bag."],
+ ["s6","prep",["Andes"],"In a large heavy saucepan over low heat, cook 1½ sticks butter, 1½ cups packed dark brown sugar and 2 Tbsp water until the butter melts. Add 2 cups (12 oz) chocolate chips and stir until partly melted; off the heat, stir until smooth","Pour it into a large heatproof bowl, not the mixer bowl, and let it cool while you mix the other doughs. It should be lukewarm when it goes in the mixer."],
+ ["s20","prep",["Peanut butter blossoms","Andes"],"Unwrap 36 Hershey's Kisses and the Andes mints","Each Andes cookie gets about half a mint. Your recipe note says you prefer Ghirardelli thumbprint chocolates over Kisses."],
+ ["s7","mix",["Pecan snowballs"],"Cream 2 sticks butter, 4 rounded Tbsp powdered sugar and ½ tsp vanilla; mix in the snowball bag, then 2 cups chopped pecans. Wrap and refrigerate","At least 1 hour."],
+ ["s8","mix",["Cardamom shortbread"],"Cream 2 sticks butter and ½ cup packed dark brown sugar about 1 minute; slowly add the shortbread bag. Cover and refrigerate","About 1 hour. In a small bowl, stir ¼ cup sugar and ½ tsp cardamom together for rolling."],
+ ["s9","mix",["Thumbprint"],"Separate 2 eggs. Beat 2 sticks butter and ½ cup brown sugar until light and fluffy; mix in the 2 yolks, then the thumbprint bag. Wrap and refrigerate","At least 1 hour. Cover the whites and refrigerate them for dipping on baking day."],
+ ["s35","mix",["Linzer"],"Cream 2 sticks butter and ⅓ cup granulated sugar on medium-high about 3 minutes; beat in 1 egg and 1½ tsp vanilla; on low, mix in the Linzer bag and the nut crumb. Shape into 2 discs, wrap and refrigerate","At least 3 hours, up to 4 days. It looks crumbly at first, then comes together."],
+ ["s10","mix",["Speculoos"],"Beat 10 Tbsp (1¼ sticks) butter and 1 cup packed dark brown sugar on medium-high about 3 minutes; add 1 egg yolk and 1 tsp vanilla and beat 1 minute on high; on low, add the speculoos bag. Wrap and refrigerate","Long chill: several hours or overnight. If the dough won't hold together when pressed, add 1 tsp water. Add the leftover white to the thumbprint whites."],
+ ["s11","mix",["Andes"],"Pour in the cooled chocolate mixture; on high, beat in 2 eggs one at a time; on low, add the Andes bag until just blended. Cover and refrigerate","About 1 hour. This dough is soft until chilled."],
+ ["s12","mix",["Espresso"],"Beat 12 Tbsp (1½ sticks) butter and 1 cup granulated sugar on medium-high about 3 minutes; add 1 egg and 1 tsp vanilla and beat 1 minute; on low, add the espresso bag until just combined. Cover and refrigerate","Long chill: several hours or overnight. The dough starts soft and sticky. Save the extra 1 tsp espresso powder for the icing."],
+ ["s13","mix",["Peanut butter blossoms"],"Beat 1 stick butter, 1 cup creamy peanut butter, ¾ cup packed dark brown sugar, ¼ cup granulated sugar and 1 tsp vanilla on medium about 1 minute; scrape the bowl; beat in 1 egg about 20 seconds; on low, mix in the blossom bag. Refrigerate","About 1 hour, until firm enough to roll. Last because peanut butter is the oiliest."],
+ ["s14","mix",["All"],"Wash the mixer bowl","The only full wash."],
+ ["s39","mix",["Linzer"],"Make ½ cup jam for the Linzers and let it cool completely","Do it while the doughs chill. The thumbprints use your summer jam."],
+ ["s21","bake",["All"],"Heat the oven to 300°F. Grease 2 sheets for the snowballs and line the rest with parchment","Lowest temperature first, since the oven heats up faster than it cools down."],
+ ["s22","bake",["Speculoos"],"Roll into balls, press thin with the stamp, and put the tray in the freezer","Keep them thin for crisp cookies. They freeze while the snowballs bake."],
+ ["s23","bake",["Espresso"],"Roll a heaping Tbsp (30 g) into each ball, 3 inches apart; stamp firmly until the dough nearly reaches the edges, then lift straight up. Freeze the tray","If the dough sticks, brush a little cocoa on the stamp before each press."],
+ ["s24","bake",["Pecan snowballs"],"Roll rounded balls onto the greased sheets and bake at 300°F for 20 minutes; dip in powdered sugar while warm","Use a bag or a deep bowl for the sugar."],
+ ["s40","bake",["All"],"Turn the oven up to 350°F","Most of the cookies bake at 350°F."],
+ ["s25","bake",["Speculoos"],"Bake straight from the freezer 14–15 minutes, until the edges are browned and set","Rest 5 minutes on the sheet, then cool on a rack. They crisp up as they cool."],
+ ["s26","bake",["Espresso"],"Bake straight from the freezer 11–13 minutes, until the edges are set","Cool 5 minutes on the sheet, then on a rack. They get iced later."],
+ ["s27","bake",["Cardamom shortbread"],"Roll 1-inch balls in the cardamom sugar, set 2 inches apart, and press with the stamp, rocking it slightly. Bake 11–13 minutes, until golden","Your recipe doesn't freeze these. If the stamp sticks, dip it in the cardamom sugar."],
+ ["s36","bake",["Linzer"],"Roll each disc ¼ inch thick on a floured surface; cut 2-inch circles and cut a 1-inch hole in half of them","About 64 circles, 32 with holes. If the dough chilled longer than 3 hours, let it sit 20 minutes first."],
+ ["s37","bake",["Linzer"],"Bake whole rounds and rings on separate sheets: rounds about 11 minutes, rings about 10","Rotate the sheets halfway. Cool 5 minutes on the sheets, dust the rings with powdered sugar, then cool on a rack."],
+ ["s29","bake",["Andes"],"Roll teaspoon-size balls onto foil-lined sheets, 2 inches apart; bake 8–10 minutes, no longer. Right away, set about half a mint on each hot cookie; let it soften, then swirl","They crisp as they cool."],
+ ["s30","bake",["Peanut butter blossoms"],"Roll Tbsp-size balls in granulated sugar, 2 inches apart; bake 8–9 minutes until puffed. Press a Kiss into each and bake about 2 minutes more","Cool a few minutes on the sheet, then on a rack. Keep the dough in the fridge between batches."],
+ ["s41","bake",["All"],"Turn the oven up to 375°F","For the thumbprints."],
+ ["s28","bake",["Thumbprint"],"Roll balls, dip in the egg whites, lift out with a fork and roll in the ground nuts. Set 1 inch apart on a greased sheet and press a thumbprint; bake 5 minutes","Don't beat the whites."],
+ ["s42","bake",["Thumbprint"],"Press the thumbprints again and bake 10 minutes more; let cool","Jam goes in once they're cool."],
+ ["s43","finish",["Thumbprint"],"Fill the cooled thumbprints with your summer jam","About 1 cup for 36 cookies."],
+ ["s38","finish",["Linzer"],"Spread ½ tsp jam on each whole round and top with a sugared ring","½ cup jam covers all 32."],
+ ["s31","finish",["Espresso"],"Dissolve 1 tsp espresso powder in 2 Tbsp warm water; whisk in 1½ cups (180 g) sifted powdered sugar and 2 Tbsp milk. Brush on or dip the tops of the cooled cookies","More milk thins it; more sugar thickens it. It sets in about an hour."],
+ ["s33","finish",["All"],"Cool everything completely, then store in tins with parchment between layers","Keep the iced and sugar-coated cookies in their own tins."]
+].map(([id,stage,cookies,task,note])=>({id,stage,cookies,task,note}));
+
+const DRY=[
+ {name:"Flour",total:"1,981 g all-purpose in all",tip:"Weighed at 120 g per cup (King Arthur), except the speculoos, espresso and Linzer, which use Sally's own gram weights. Set the bag on the scale and zero it before each pour. Keep a little extra out for rolling the Linzers.",rows:[["Pecan snowballs","240 g"],["Thumbprint","240 g"],["Andes","300 g"],["Peanut butter blossoms","180 g"],["Speculoos","250 g"],["Espresso","188 g"],["Cardamom shortbread","270 g"],["Linzer","313 g"]]},
+ {name:"Salt",total:"2⅜ tsp table salt in all",tip:"The snowballs and shortbread get none.",rows:[["Thumbprint","¼ tsp"],["Andes","½ tsp"],["Peanut butter blossoms","½ tsp"],["Speculoos","½ tsp"],["Espresso","⅛ tsp"],["Linzer","½ tsp"]]},
+ {name:"Baking soda",total:"2¼ tsp in all",tip:"",rows:[["Andes","1¼ tsp"],["Peanut butter blossoms","½ tsp"],["Speculoos","½ tsp"]]},
+ {name:"Baking powder",total:"2 tsp in all",tip:"Check the can: easy to mix up with the baking soda.",rows:[["Peanut butter blossoms","½ tsp"],["Espresso","1 tsp"],["Linzer","½ tsp"]]},
+ {name:"Ground cinnamon",total:"3 tsp in all",tip:"",rows:[["Speculoos","2 tsp"],["Linzer","1 tsp"]]},
+ {name:"Ground cardamom",total:"¾ tsp in all",tip:"The shortbread's topping cardamom (another ½ tsp) stays out of the bag; it gets mixed with sugar.",rows:[["Cardamom shortbread","½ tsp"],["Speculoos","¼ tsp"]]},
+ {name:"Just for one cookie",unique:true,tip:"Everything that only one recipe uses.",rows:[["Speculoos","¾ tsp","Ginger"],["Speculoos","¼ tsp","Nutmeg"],["Speculoos","⅛ tsp","Cloves"],["Espresso","¾ cup","Cocoa powder"],["Espresso","2 tsp","Espresso powder (the other 1 tsp is for the icing)"]]}
+];
+const BAGS=["Pecan snowballs","Cardamom shortbread","Thumbprint","Linzer","Speculoos","Andes","Espresso","Peanut butter blossoms"];
+for(const c of DRY)c.rows.sort((a,b)=>BAGS.indexOf(a[0])-BAGS.indexOf(b[0]));
+const dkey=(c,r)=>c.name+"|"+r[0]+"|"+r[1]+"|"+(r[2]||"");
+const DCARDS=["Bags",...DRY.map(d=>d.name),"Check"];
+
+const KEY="cookie-plan-v1";
+let state={done:{},stage:"all",cookie:"All",hide:false,dry:{},dstep:0};
+function load(d){
+ let saved=null;
+ try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+ Object.assign(state,saved||{},d&&d.done?d:{});
+ state.dry=state.dry||{};state.dstep=state.dstep|0;
+}
+const dot=c=>`<i style="background:${COOKIES[c]}"></i>`;
+function cardDone(i){
+ if(i===0||i===DCARDS.length-1)return false;
+ const c=DRY[i-1];return c.rows.every(r=>state.dry[dkey(c,r)]);
+}
+function renderDry(){
+ const all=DRY.flatMap(c=>c.rows.map(r=>dkey(c,r))),n=all.filter(k=>state.dry[k]).length;
+ $("dryCount").textContent=n+" of "+all.length+" scoops in";
+ const i=Math.min(state.dstep,DCARDS.length-1);
+ $("dots").innerHTML=DCARDS.map((t,j)=>`<button type="button" class="dot${cardDone(j)?" ok":""}" data-go="${j}" aria-current="${j===i}">${t}</button>`).join("");
+ let h="";
+ if(i===0){
+  h=`<h2>Label 8 bags</h2><p class="tip">One per cookie. Then go ingredient by ingredient: open the flour, fill every bag that needs it, then the salt, and so on.</p><div class="bags">`+BAGS.map(b=>`<div class="bag"><h3>${dot(b)}${esc(b)}</h3></div>`).join("")+`</div>`;
+ }else if(i===DCARDS.length-1){
+  h=`<h2>What's in each bag</h2><p class="tip">A last look before the bags go to the mixer. Anything not ticked yet is marked.</p><div class="bags">`+BAGS.map(b=>{
+   const items=DRY.flatMap(c=>c.rows.filter(r=>r[0]===b).map(r=>({t:r[1]+" "+(r[2]?r[2].toLowerCase():c.name.toLowerCase()),ok:state.dry[dkey(c,r)]})));
+   return `<div class="bag"><h3>${dot(b)}${esc(b)}</h3><ul>${items.map(x=>`<li>${esc(x.t)}${x.ok?"":" <b>(not in yet)</b>"}</li>`).join("")}</ul></div>`}).join("")+`</div>`;
+ }else{
+  const c=DRY[i-1];
+  const row=r=>`<li class="${state.dry[dkey(c,r)]?"done":""}"><label><input type="checkbox" data-dry="${esc(dkey(c,r))}" ${state.dry[dkey(c,r)]?"checked":""}><span class="who">${dot(r[0])}${esc(r[0])}</span><span class="amt">${esc(r[1])}</span>${r[2]?`<span class="sub">${esc(r[2])}</span>`:""}</label></li>`;
+  h=`<h2>${esc(c.name)}</h2>${c.total?`<div class="total">${esc(c.total)}</div>`:""}${c.tip?`<p class="tip">${esc(c.tip)}</p>`:""}`;
+  if(c.unique){
+   for(const b of [...new Set(c.rows.map(r=>r[0]))])h+=`<div class="grp">${dot(b)}${esc(b)} bag</div><ul class="rows">${c.rows.filter(r=>r[0]===b).map(row).join("")}</ul>`;
+  }else h+=`<ul class="rows">${c.rows.map(row).join("")}</ul>`;
+ }
+ h+=`<div class="nav">${i>0?`<button type="button" data-go="${i-1}">← ${DCARDS[i-1]}</button>`:""}${i<DCARDS.length-1?`<button type="button" class="fwd" data-go="${i+1}">Next: ${DCARDS[i+1]} →</button>`:`<button type="button" class="fwd" data-home>Back to the plan</button>`}</div>`;
+ $("dcard").innerHTML=h;
+}
+function route(){
+ const dry=location.hash==="#dry-mix";
+ $("dry").hidden=!dry;
+ for(const id of ["tools","nextBand"])$(id).hidden=dry;
+ document.querySelector("main").hidden=dry;
+ if(dry)renderDry();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+function shown(s){
+ if(state.stage!=="all"&&s.stage!==state.stage)return false;
+ if(state.cookie!=="All"&&!s.cookies.includes(state.cookie)&&!s.cookies.includes("All"))return false;
+ if(state.hide&&state.done[s.id])return false;
+ return true;
+}
+function render(){
+ const total=STEPS.length,done=STEPS.filter(s=>state.done[s.id]).length;
+ $("count").textContent=done+" of "+total+" done";
+ $("barFill").style.width=(done/total*100)+"%";
+ const next=STEPS.find(s=>!state.done[s.id]);
+ $("nextText").textContent=next?next.task:"All done. Merry Christmas!";
+ $("nextDone").hidden=!next;
+ $("chips").innerHTML=[{id:"all",name:"All"},...STAGES].map(s=>`<button type="button" class="chip" data-stage="${s.id}" aria-pressed="${state.stage===s.id}">${s.name}</button>`).join("");
+ $("cookie").value=state.cookie;
+ $("hideDone").checked=state.hide;
+ let html="";
+ for(const st of STAGES){
+  const all=STEPS.filter(s=>s.stage===st.id),vis=all.filter(shown);
+  if(!vis.length)continue;
+  const d=all.filter(s=>state.done[s.id]).length;
+  html+=`<section class="stage"><h2>${st.name}<small>${d} of ${all.length}</small></h2><p class="hint">${st.hint}</p><ol>`+
+   vis.map(s=>`<li class="${state.done[s.id]?"done":""}${next&&next.id===s.id?" now":""}"><label><input type="checkbox" data-id="${s.id}" ${state.done[s.id]?"checked":""}><div><div class="c tag">${s.cookies.map(c=>`<span class="c"><i style="background:${COOKIES[c]}"></i>${esc(c==="All"?"All cookies":c)}</span>`).join(" ")}</div><div class="t">${esc(s.task)}</div>${s.note?`<div class="n">${esc(s.note)}</div>`:""}${s.id==="s3"?`<div style="margin-top:8px"><a class="go" href="#dry-mix">Open the dry-mix helper</a></div>`:""}</div></label></li>`).join("")+`</ol></section>`;
+ }
+ $("list").innerHTML=html||`<p class="empty">Nothing left here. Nice work.</p>`;
+}
+
+$("cookie").innerHTML=Object.keys(COOKIES).map(c=>`<option value="${esc(c)}">${esc(c==="All"?"All cookies":c)}</option>`).join("");
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-stage]");if(!b)return;state.stage=b.dataset.stage;save();render()});
+$("cookie").addEventListener("change",e=>{state.cookie=e.target.value;save();render()});
+$("hideDone").addEventListener("change",e=>{state.hide=e.target.checked;save();render()});
+$("list").addEventListener("change",e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)state.done[id]=true;else delete state.done[id];save();render()});
+$("nextDone").addEventListener("click",()=>{const n=STEPS.find(s=>!state.done[s.id]);if(n){state.done[n.id]=true;save();render()}});
+const ask=on=>{$("reset").hidden=on;$("resetYes").hidden=!on;$("resetNo").hidden=!on;$("resetMsg").textContent=on?"Uncheck every step?":"Your ticks are saved in this browser."};
+$("reset").addEventListener("click",()=>ask(true));
+$("resetNo").addEventListener("click",()=>ask(false));
+$("resetYes").addEventListener("click",()=>{state.done={};save();ask(false);render()});
+addEventListener("claude:export",e=>e.detail.setRows("#list",STEPS.map(s=>({Done:state.done[s.id]?"Yes":"No",Stage:STAGES.find(x=>x.id===s.stage).name,Cookie:s.cookies.join(", "),Task:s.task,Notes:s.note}))));
+
+$("dry").addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");
+ if(g){state.dstep=+g.dataset.go;save();renderDry();$("dry").scrollIntoView({block:"start"});return}
+ if(e.target.closest("[data-home]"))location.hash="";
+});
+$("dry").addEventListener("change",e=>{const k=e.target.dataset.dry;if(!k)return;if(e.target.checked)state.dry[k]=true;else delete state.dry[k];save();renderDry()});
+addEventListener("hashchange",route);
+const start=d=>{load(d);render();route()};
+window.claude?.hot?.snapshot?.(()=>state);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
